@@ -1,0 +1,24 @@
+/* Lanternmere page shell: the canvas is the whole game, scaled to fit. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #10182b; height: 100%; }
+body {
+  display: grid; place-items: center; min-height: 100vh;
+  background: radial-gradient(120% 90% at 50% 0%, #24365c 0%, #10182b 62%, #0a0f1e 100%);
+  font-family: Georgia, "Times New Roman", serif;
+}
+#stage { position: relative; line-height: 0; }
+canvas#lake {
+  width: min(100vw, calc(100vh * 1.6));
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(255,214,150,.18);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#fallback {
+  position: absolute; inset: auto 24px 18px 24px; line-height: 1.45;
+  color: #f4e3c2; font-size: 15px; text-align: center; pointer-events: none;
+  text-shadow: 0 1px 6px #000; display: none;
+}
